@@ -1,5 +1,5 @@
-
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Variables de entorno, PATH y configuración de sesión
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
 
 # iTerm2 fixes
 # zsh: character not in range
@@ -7,5 +7,5 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
-# Created by `pipx` on 2023-10-01 15:48:36
-export PATH="$PATH:/Users/gil/.local/bin"
+# Load Git prompt support
+. ~/.git-prompt.sh
