@@ -84,6 +84,7 @@ python_env_prompt() {
 # set_poshcontext stub that would otherwise overwrite ours.
 # eval "$(oh-my-posh init zsh --config ~/.poshthemes/catppuccin_mocha.omp.json)"
 eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/config.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/catppuccin_mocha.omp.json)"
 
 # Detect Python environment and prepare Oh My Posh variables
 # The important part is the function name set_poshcontext.
@@ -92,7 +93,7 @@ set_poshcontext() {
     local version
     unset POSH_PYTHON_LABEL
     if version="$(_uv_python_version)"; then
-        export POSH_PYTHON_LABEL="uv:${version}"
+        export POSH_PYTHON_LABEL="uv ${version}"
     elif version="$(_pyenv_python_version)"; then
         export POSH_PYTHON_LABEL="${version}"
     fi
