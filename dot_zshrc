@@ -1,24 +1,5 @@
 # Aliases, colors, prompt, plugins and functions
 
-# Oh My posh configuration
-# eval "$(oh-my-posh prompt init zsh)"
-#if [ "$TERM_PROGRAM" != "Apple_Terminal" ]; then
-#  eval "$(oh-my-posh init zsh --config $(brew --prefix oh-my-posh)/themes/space.omp.json)"
-#   eval "$(oh-my-posh init zsh --config ~/.poshthemes/space.omp.json)"
-#fi
-
-# PYENV CONFIGURATION
-
-# pyenv configuration for Zsh for Apple Silicon Macs
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$(brew --prefix pyenv)/bin:$PATH"
-eval "$(pyenv init - zsh)"
-
-# Prevent pyenv from adding its own virtualenv prompt prefix
-export VIRTUAL_ENV_DISABLE_PROMPT=1
-# Enable auto-activation of pyenv virtualenvs
-eval "$(pyenv virtualenv-init -)"
-
 # TERMINAL COLORS
 
 # Enable colored output for ls
@@ -26,16 +7,28 @@ export CLICOLOR=1
 # Configure file and directory colors for Catppuccin Mocha
 export LSCOLORS=ExGxFxDxBxegedabagaced
 
-# GIT PROMPT CONFIGURATION
+# GIT CONFIGURATION
 
 # Show Git working tree status
 export GIT_PS1_SHOWDIRTYSTATE=1
 export GIT_PS1_SHOWSTASHSTATE=1
 export GIT_PS1_SHOWUNTRACKEDFILES=1
 
+# PYENV CONFIGURATION
+
+# pyenv configuration for Zsh for Apple Silicon Macs
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="/opt/homebrew/opt/pyenv/bin:$PATH"
+eval "$(pyenv init - zsh)"
+
+# Prevent pyenv from adding its own virtualenv prompt prefix
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+# Enable auto-activation of pyenv virtualenvs
+eval "$(pyenv virtualenv-init -)"
+
 # ZSH PROMPT - CATPPUCCIN MOCHA
 
-# Print the path of the active venv, or the nearest .venv above $PWD
+# Find the active venv or nearest .venv
 _python_venv_path() {
     if [[ -n "$VIRTUAL_ENV" ]]; then
         echo "$VIRTUAL_ENV"
@@ -52,37 +45,58 @@ _python_venv_path() {
     done
 }
 
-# (uv 3.14.9) when the venv was created by uv
-uv_prompt() {
+# Print the Python version (e.g. 3.14.9) when the venv was created by uv
+_uv_python_version() {
     local venv version
     venv="$(_python_venv_path)" || return 1
     grep -q '^uv = ' "$venv/pyvenv.cfg" 2>/dev/null || return 1
     version="$("$venv/bin/python" --version 2>&1)"
-    echo "%F{#A6E3A1}(%F{#89DCEB}uv%F{#A6E3A1} ${version#Python })%f "
+    echo "${version#Python }"
 }
 
-# Display active Python virtualenv name and version
-pyenv_prompt() {
-    if [[ -n "$VIRTUAL_ENV" ]]; then
-        local env_name="${VIRTUAL_ENV:t}"
-        local python_version="$(python --version 2>&1 | awk '{print $2}')"
-        echo "%F{#A6E3A1}(${env_name}:${python_version})%f "
-    fi
+# Print the active virtualenv name and Python version (e.g. cdim6:3.12.10)
+_pyenv_python_version() {
+    [[ -n "$VIRTUAL_ENV" ]] || return 1
+    local version
+    version="$(python --version 2>&1)"
+    echo "${VIRTUAL_ENV:t}:${version#Python }"
 }
 
 # Display Python environment (uv or pyenv)
 python_env_prompt() {
-    uv_prompt || pyenv_prompt
+    local version
+    if version="$(_uv_python_version)"; then
+        echo "%F{#A6E3A1}(%F{#89DCEB}uv%F{#A6E3A1} ${version})%f "
+    elif version="$(_pyenv_python_version)"; then
+        echo "%F{#A6E3A1}(${version})%f "
+    fi
 }
 
 # Enable Zsh prompt command substitution
-setopt PROMPT_SUBST
+# setopt PROMPT_SUBST
 
-# # Configure Zsh prompt with Catppuccin Mocha colors
-PROMPT='%(?.%F{#A6E3A1}.%F{#F38BA8})%n%f@%F{#CBA6F7}%m%f %F{#89B4FA}%1~%f $(python_env_prompt)%F{#F9E2AF}$( __git_ps1 "(%s)")%f %F{#F9E2AF}%#%f '
+# Configure Zsh prompt with Catppuccin Mocha colors
+# PROMPT='%(?.%F{#A6E3A1}.%F{#F38BA8})%n%f@%F{#CBA6F7}%m%f %F{#89B4FA}%1~%f $(python_env_prompt)%F{#F9E2AF}$( __git_ps1 "(%s)")%f %F{#F9E2AF}%#%f '
 
-# uv python install 3.13.18
-# ls .local/share/uv/python
+# OH MY POSH PROMPT
+
+# Oh My Posh init MUST come before set_poshcontext: init defines an empty
+# set_poshcontext stub that would otherwise overwrite ours.
+# eval "$(oh-my-posh init zsh --config ~/.poshthemes/catppuccin_mocha.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/config.omp.json)"
+
+# Detect Python environment and prepare Oh My Posh variables
+# The important part is the function name set_poshcontext.
+# Oh My Posh calls this from its precmd hook before rendering the prompt.
+set_poshcontext() {
+    local version
+    unset POSH_PYTHON_LABEL
+    if version="$(_uv_python_version)"; then
+        export POSH_PYTHON_LABEL="uv:${version}"
+    elif version="$(_pyenv_python_version)"; then
+        export POSH_PYTHON_LABEL="${version}"
+    fi
+}
 
 # pipx configuration with pyenv
 export PIPX_DEFAULT_PYTHON="$HOME/.pyenv/versions/3.12.10/bin/python"

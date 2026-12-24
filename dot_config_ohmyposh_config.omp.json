@@ -1,0 +1,97 @@
+
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+
+  "palette": {
+    "base": "#1E1E2E",
+    "text": "#CDD6F4",
+    "mauve": "#CBA6F7",
+    "blue": "#89B4FA",
+    "green": "#A6E3A1",
+    "yellow": "#F9E2AF",
+    "red": "#F38BA8",
+    "surface": "#313244"
+  },
+
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "plain",
+          "foreground": "p:mauve",
+          "properties": {
+            "macos": " "
+          }
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "p:mauve",
+          "properties": {
+            "display_host": true
+          }
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "p:blue",
+          "properties": {
+            "style": "folder",
+            "folder_separator_icon": "/",
+            "max_depth": 3
+          }
+        },
+        {
+          "type": "python",
+          "style": "plain",
+          "foreground": "p:green",
+          "properties": {
+              "display_mode": "context",
+              "fetch_virtual_env": true,
+              "home_enabled": false,
+              "tooling": [
+                "uv",
+                "pyenv",
+                "python3",
+                "python"
+              ]
+            },
+          "template": "{{ .Env.POSH_PYTHON_LABEL }}"
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "p:yellow",
+          "properties": {
+            "branch_icon": "",
+            "branch_identical_icon": "",
+            "fetch_status": true,
+            "fetch_upstream_icon": false
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:red",
+          "properties": {
+            "always_enabled": false,
+            "success_icon": "❯",
+            "failure_icon": "✗"
+          }
+        }
+      ]
+    }
+  ]
+}
