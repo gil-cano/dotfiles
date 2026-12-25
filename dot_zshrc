@@ -116,27 +116,32 @@ plone_prompt() {
 }
 
 # Enable Zsh prompt command substitution
-setopt PROMPT_SUBST
+# setopt PROMPT_SUBST
 
 # Configure Zsh prompt with Catppuccin Mocha colors
-PROMPT='%(?.%F{#A6E3A1}.%F{#F38BA8})%n%f@%F{#CBA6F7}%m%f %F{#89B4FA}%1~%f $(python_env_prompt)$(plone_prompt)%F{#F9E2AF}$( __git_ps1 "(%s)")%f %F{#F9E2AF}%#%f '
+# PROMPT='%(?.%F{#A6E3A1}.%F{#F38BA8})%n%f@%F{#CBA6F7}%m%f %F{#89B4FA}%1~%f $(python_env_prompt)$(plone_prompt)%F{#F9E2AF}$( __git_ps1 "(%s)")%f %F{#F9E2AF}%#%f '
 
 
 # OH MY POSH PROMPT
 
 # Oh My Posh init MUST come before set_poshcontext: init defines an empty
-# eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/catppuccin_mocha.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/catppuccin_mocha.omp.json)"
 
 # Detect Python environment and prepare Oh My Posh variables
 # The important part is the function name set_poshcontext.
 # Oh My Posh calls this from its precmd hook before rendering the prompt.
 set_poshcontext() {
     local version
-    unset POSH_PYTHON_LABEL
+    unset POSH_PYTHON_LABEL POSH_PLONE_VERSION
     if version="$(_uv_python_version)"; then
         export POSH_PYTHON_LABEL="uv ${version}"
     elif version="$(_pyenv_python_version)"; then
         export POSH_PYTHON_LABEL="${version}"
+    fi
+    if version="$(_uv_plone_version)"; then
+        export POSH_PLONE_VERSION="${version}"
+    elif version="$(_buildout_plone_version)"; then
+        export POSH_PLONE_VERSION="${version}"
     fi
 }
 
