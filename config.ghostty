@@ -1,0 +1,24 @@
+# Font
+font-family = JetBrainsMono Nerd Font
+font-size = 14
+
+# Theme
+theme = Catppuccin Mocha
+
+# Window
+window-padding-x = 10
+window-padding-y = 8
+background-opacity = 0.98
+# background-opacity = 0.92
+# background-blur = 10
+
+# Cursor
+cursor-style = bar
+cursor-style-blink = true
+
+# Shell
+shell-integration = zsh
+
+# Splits
+#keybind = super+d=new_split:right
+#keybind = super+shift+d=new_split:down
