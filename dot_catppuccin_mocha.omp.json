@@ -38,13 +38,13 @@
         },
         {
           "foreground": "p:plone",
-          "template": "{{ if .Env.POSH_PLONE_VERSION }}Plone {{ .Env.POSH_PLONE_VERSION }}{{ end }} ",
+          "template": "{{ if .Env.POSH_PLONE_VERSION }}Plone {{ .Env.POSH_PLONE_VERSION }} {{ end }}",
           "style": "plain",
           "type": "text"
         },
         {
           "foreground": "p:green",
-          "properties": {
+          "options": {
               "display_mode": "context",
               "fetch_virtual_env": true,
               "home_enabled": false,
@@ -55,7 +55,7 @@
                 "python"
               ]
             },
-          "template": "\ue235 {{ .Env.POSH_PYTHON_LABEL }} ",
+          "template": "{{ if .Env.POSH_PYTHON_LABEL }}\ue235 {{ .Env.POSH_PYTHON_LABEL }} {{ end }}",
           "style": "plain",
           "type": "python"
         },

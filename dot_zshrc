@@ -97,12 +97,16 @@ _uv_plone_version() {
     echo "${version%.dist-info}"
 }
 
-# Print the Plone version (e.g. 6.1.7) used by a buildout's bin/instance
+# Print the Plone version (e.g. 6.1.7) used by a buildout, read from the
+# egg paths in its bin/ scripts (bin/instance or ZEO bin/zeoclient*, ...)
 _buildout_plone_version() {
     local root version
-    root="$(_find_up bin/instance)" || return 1
-    version="$(grep -o -m1 'Products\.CMFPlone-[0-9][^-/]*' "$root/bin/instance" 2>/dev/null)" || return 1
-    echo "${version#Products.CMFPlone-}"
+    root="$(_find_up buildout.cfg)" || return 1
+    local -a scripts=("$root"/bin/*(N.))
+    (( ${#scripts} )) || return 1
+    version="$(grep -h -o -m1 -E '[Pp]roducts[._][Cc][Mm][Ff][Pp]lone-[0-9][^-/]*' "${scripts[@]}" 2>/dev/null | head -1)"
+    [[ -n "$version" ]] || return 1
+    echo "${version#*-}"
 }
 
 # Display Plone version (uv or buildout)
