@@ -73,7 +73,7 @@ _pyenv_python_version() {
     [[ -n "$VIRTUAL_ENV" ]] || return 1
     local version
     version="$(python --version 2>&1)"
-    echo "${VIRTUAL_ENV:t}:${version#Python }"
+    echo "${VIRTUAL_ENV:t} ${version#Python }"
 }
 
 # Display Python environment (uv or pyenv)

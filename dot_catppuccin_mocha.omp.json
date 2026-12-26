@@ -4,10 +4,15 @@
         "os": "#ACB0BE",
         "closer": "p:os",
         "pink": "#F5C2E7",
-        "lavender": "#B4BEFE",
         "blue":  "#89B4FA",
-        "green": "#A6E3A1",
-        "plone": "#0083BE"
+        "plone": "#0083BE",
+        "nature_blue": "#4B8BBE",
+        "philadelphia": "#306998",
+        "kournikova": "#FFE873",
+        "bright_sun": "#FFD43B",
+        "storm_dust": "#646464",
+        "white": "#FFFFFF",
+        "black": "#000000"
   },
   "blocks": [
     {
@@ -37,13 +42,19 @@
           "type": "path"
         },
         {
-          "foreground": "p:plone",
-          "template": "{{ if .Env.POSH_PLONE_VERSION }}Plone {{ .Env.POSH_PLONE_VERSION }} {{ end }}",
-          "style": "plain",
+          "background": "p:plone",
+          "foreground": "p:white",
+          "leading_diamond": "\ue0d7",
+          "trailing_diamond": "\ue0b0",
+          "template": "{{ if .Env.POSH_PLONE_VERSION }}Plone {{ .Env.POSH_PLONE_VERSION }}{{ end }}",
+          "style": "diamond",
           "type": "text"
         },
         {
-          "foreground": "p:green",
+          "background": "p:philadelphia",
+          "foreground": "p:kournikova",
+          "leading_diamond": "\ue0d7",
+          "trailing_diamond": "\ue0b0",
           "options": {
               "display_mode": "context",
               "fetch_virtual_env": true,
@@ -55,24 +66,35 @@
                 "python"
               ]
             },
-          "template": "{{ if .Env.POSH_PYTHON_LABEL }}\ue235 {{ .Env.POSH_PYTHON_LABEL }} {{ end }}",
-          "style": "plain",
+          "template": "{{ if .Env.POSH_PYTHON_LABEL }}\ue235 {{ .Env.POSH_PYTHON_LABEL }}{{ end }}",
+          "style": "diamond",
           "type": "python"
         },
         {
-          "foreground": "p:lavender",
+          "background": "#0FBF3E",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#8534F3{{ end }}"
+          ],
+          "foreground": "black",
+          "foreground_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}white{{ end }}"
+          ],
+          "powerline_symbol": "\ue0b0",
           "options": {
-            "branch_icon": "\ue725 ",
-            "cherry_pick_icon": "\ue29b ",
-            "commit_icon": "\uf417 ",
-            "merge_icon": "\ue727 ",
-            "no_commits_icon": "\uf0c3 ",
-            "rebase_icon": "\ue728 ",
-            "revert_icon": "\uf0e2 ",
-            "tag_icon": "\uf412 "
+            "branch_ahead_icon": "\u2191",
+            "branch_behind_icon": "\u2193",
+            "branch_gone_icon": "\u2262",
+            "branch_icon": "\ue0a0 ",
+            "branch_identical_icon": "\u2261",
+            "cherry_pick_icon": "\u2713 ",
+            "commit_icon": "\u25b7 ",
+            "merge_icon": "\u25f4 ",
+            "no_commits_icon": "[no commits]",
+            "rebase_icon": "\u2c62 ",
+            "tag_icon": "\u25b6 "
           },
-          "template": "{{ .HEAD }} ",
-          "style": "plain",
+          "style": "powerline",
+          "template": " {{ .HEAD }}{{ if .Staging.Changed }} {{ .Staging.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Working.Changed }} {{ .Working.String }}{{ end }} ",
           "type": "git"
         },
         {
