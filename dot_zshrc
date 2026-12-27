@@ -80,9 +80,9 @@ _pyenv_python_version() {
 python_env_prompt() {
     local version
     if version="$(_uv_python_version)"; then
-        echo "%F{#A6E3A1}(%F{#89DCEB}uv%F{#A6E3A1} ${version})%f "
+        echo "%F{#FFE873}(uv ${version})%f "
     elif version="$(_pyenv_python_version)"; then
-        echo "%F{#A6E3A1}(${version})%f "
+        echo "%F{#FFE873}(${version})%f "
     fi
 }
 
@@ -113,23 +113,22 @@ _buildout_plone_version() {
 plone_prompt() {
     local version
     if version="$(_uv_plone_version)"; then
-        echo "%F{#89B4FA}(Plone ${version})%f "
+        echo "%F{#0083BE}(Plone ${version})%f "
     elif version="$(_buildout_plone_version)"; then
-        echo "%F{#89B4FA}(Plone ${version})%f "
+        echo "%F{#0083BE}(Plone ${version})%f "
     fi
 }
 
 # Enable Zsh prompt command substitution
-# setopt PROMPT_SUBST
+setopt PROMPT_SUBST
 
-# Configure Zsh prompt with Catppuccin Mocha colors
-# PROMPT='%(?.%F{#A6E3A1}.%F{#F38BA8})%n%f@%F{#CBA6F7}%m%f %F{#89B4FA}%1~%f $(python_env_prompt)$(plone_prompt)%F{#F9E2AF}$( __git_ps1 "(%s)")%f %F{#F9E2AF}%#%f '
-
+# Configure Zsh prompt with Night Owl theme colors
+PROMPT='%(?.%F{#addb67}.%F{#ef5350})%n@%m%f %F{#82aaff}%1~%f $(plone_prompt)$(python_env_prompt)%F{#c792ea}$( __git_ps1 "(%s)")%f %F{#ecc48d}%#%f '
 
 # OH MY POSH PROMPT
 
 # Oh My Posh init MUST come before set_poshcontext: init defines an empty
-eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/catppuccin_mocha.omp.json)"
+# eval "$(oh-my-posh init zsh --config ~/.config/ohmyposh/catppuccin_mocha.omp.json)"
 
 # Detect Python environment and prepare Oh My Posh variables
 # The important part is the function name set_poshcontext.
